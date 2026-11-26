@@ -1,0 +1,29 @@
+
+name: Build Shadow Strike Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf automake libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev build-essential ccache
+          python3 -m pip install --user --upgrade pip setuptools wheel
+          python3 -m pip install --user buildozer Cython==0.29.36
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Build debug APK
+        run: buildozer -v android debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-strike-android-apk
+          path: bin/*.apk
+          if-no-files-found: error
