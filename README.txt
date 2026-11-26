@@ -1,0 +1,1 @@
+Put NPC images here. Supported: PNG, JPG, JPEG, WEBP, BMP. Use the in-game NPC EDITOR to add photos from your phone.\n
